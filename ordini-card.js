@@ -2,7 +2,7 @@
 // API: GET ordini_amazon/lista, POST ordini_amazon/salva, POST ordini_amazon/elimina,
 //      GET/POST ordini_amazon/impostazioni
 (() => {
-  const VERSIONE = '1.0.3';
+  const VERSIONE = '1.0.4';
   const calcRimb = (prezzo, costo, pct) => { const p = toNum(prezzo), c = toNum(costo); if (p != null && c != null) return String(r2(p - c)).replace('.', ','); if (p != null && pct != null) return String(r2(p * pct / 100)).replace('.', ','); return null; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pad = n => String(n).padStart(2, '0');

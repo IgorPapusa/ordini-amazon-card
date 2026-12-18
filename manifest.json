@@ -1,0 +1,11 @@
+{
+  "domain": "ordini_amazon",
+  "name": "Ordini Amazon",
+  "codeowners": [
+    "@IgorPapusa"
+  ],
+  "documentation": "https://github.com/IgorPapusa/Ordini-Amazon",
+  "iot_class": "local_push",
+  "config_flow": false,
+  "version": "1.0.4"
+}
