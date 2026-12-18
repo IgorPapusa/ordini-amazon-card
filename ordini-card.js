@@ -88,9 +88,11 @@
 ha-card{position:relative;overflow:visible;background:radial-gradient(120% 80% at 0% 0%,#3a2a10 0%,rgba(58,42,16,0) 60%),linear-gradient(165deg,#10243b 0%,#0a1a2e 55%,#07121f 100%);border:1px solid rgba(148,190,230,.12);color:#e8f1fb;border-radius:22px}
 ha-card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#fb923c,#fbbf24 45%,#38bdf8);opacity:.9}
 .w{padding:14px}
-.head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .logo{width:42px;height:42px;flex:none;border-radius:14px;background:linear-gradient(145deg,rgba(251,146,60,.28),rgba(251,146,60,.08));border:1px solid rgba(251,146,60,.35);display:flex;align-items:center;justify-content:center;color:#fb923c;--mdc-icon-size:24px}
-.title{font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;flex:1;min-width:0;color:#f3f9ff}
+.title-wrap{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.title{font-size:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3f9ff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver{font-size:11px;font-weight:700;letter-spacing:.06em;color:#7f95b2;line-height:1.2}
 button{font-family:inherit;cursor:pointer}
 .ico{border:0;background:rgba(255,255,255,.07);color:#cfe0f5;width:38px;height:38px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;--mdc-icon-size:20px}
 .add{border:0;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;background:linear-gradient(135deg,#fb923c,#fbbf24);color:#1b1206;display:flex;align-items:center;gap:6px;--mdc-icon-size:18px;flex:none;white-space:nowrap}
@@ -233,7 +235,6 @@ textarea.inp{min-height:90px;font-size:15px;resize:vertical}
 .trow .st{font-size:11px;padding:3px 9px}
 .trow .avv .cd{font-size:11px;padding:2px 8px}
 .rbtn{display:inline-block;font-size:12px;font-weight:800;color:#e6f0fb;padding:4px 10px;border-radius:10px;border:1px solid rgba(148,190,230,.3);background:rgba(255,255,255,.05);white-space:nowrap}
-.ver{font-size:11px;color:#7f95b2;margin-top:2px}
 `;
 
   class IgorOrdiniCard extends HTMLElement {
@@ -729,8 +730,8 @@ textarea.inp{min-height:90px;font-size:15px;resize:vertical}
         }
       }
       const focus = this._r.activeElement && this._r.activeElement.classList && this._r.activeElement.classList.contains('search');
-      this._r.innerHTML = '<style>' + CSS + '</style><ha-card><div class="w"><div class="head"><div class="logo"><ha-icon icon="mdi:package-variant-closed"></ha-icon></div><div class="title">' + esc(c.title) +
-        '</div><div class="ver">v' + VERSIONE + '</div><button class="ico" data-a="settings" title="Impostazioni avvisi"><ha-icon icon="mdi:cog"></ha-icon></button><button class="add" data-a="new"><ha-icon icon="mdi:plus"></ha-icon><span>Nuovo ordine</span></button></div>' + body + '</div></ha-card>' + this._dialog();
+      this._r.innerHTML = '<style>' + CSS + '</style><ha-card><div class="w"><div class="head"><div class="logo"><ha-icon icon="mdi:package-variant-closed"></ha-icon></div><div class="title-wrap"><div class="title">' + esc(c.title) +
+        '</div><div class="ver">v' + VERSIONE + '</div></div><button class="ico" data-a="settings" title="Impostazioni avvisi"><ha-icon icon="mdi:cog"></ha-icon></button><button class="add" data-a="new"><ha-icon icon="mdi:plus"></ha-icon><span>Nuovo ordine</span></button></div>' + body + '</div></ha-card>' + this._dialog();
       if (s.ready) this._renderList();
       if (focus) { const se = this._r.querySelector('.search'); if (se) { se.focus(); try { se.setSelectionRange(se.value.length, se.value.length); } catch (_) { /* ignore */ } } }
     }
